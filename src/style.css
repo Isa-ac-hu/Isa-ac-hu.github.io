@@ -398,7 +398,7 @@ em {
     padding: 3px 6px;
     background: var(--cream);
     color: var(--soft-ink);
-    font-size: .72rem;
+    font-size: 0.72rem;
   }
 }
 .map-controls {
@@ -960,5 +960,108 @@ em {
   .hero > .editorial-intro,
   .section-head > .editorial-intro {
     max-width: 55ch;
+  }
+}
+
+.atlas-expand {
+  display: none;
+}
+.atlas-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  background: var(--cream);
+  color: var(--ink);
+}
+.atlas-fullscreen[open] {
+  display: flex;
+  flex-direction: column;
+}
+html:has(.atlas-fullscreen[open]) {
+  overflow: hidden;
+}
+.atlas-fullscreen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.atlas-expand,
+.atlas-collapse {
+  min-height: 44px;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+}
+.atlas-fullscreen .atlas-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  flex-direction: column;
+}
+.atlas-fullscreen .country-intro,
+.atlas-fullscreen .country-footer,
+.atlas-fullscreen .atlas-expand,
+.atlas-fullscreen .map-touch-hint,
+.atlas-fullscreen .preview:not(.has-preview) {
+  display: none;
+}
+.atlas-fullscreen .country-list {
+  display: flex;
+  height: auto;
+  overflow-x: auto;
+  flex: none;
+}
+.atlas-fullscreen .country-option {
+  width: auto;
+  flex: none;
+  min-height: 44px;
+}
+.atlas-fullscreen .map {
+  flex: 1;
+  height: auto;
+  touch-action: none;
+}
+.atlas-fullscreen .preview {
+  flex: none;
+  max-height: min(34dvh, 17rem);
+}
+.atlas-fullscreen #preview-body {
+  max-height: none;
+}
+.atlas-fullscreen .atlas-caption {
+  row-gap: 0;
+  padding: 0.2rem 0.65rem;
+}
+.atlas-fullscreen .atlas-caption label {
+  width: auto;
+}
+.atlas-fullscreen .atlas-caption select {
+  width: auto;
+  flex: 1;
+}
+.atlas-fullscreen .atlas-source {
+  width: 100%;
+  font-size: 0.65rem;
+}
+
+@media (max-width: 850px), (pointer: coarse) {
+  .atlas-expand {
+    display: block;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
   }
 }

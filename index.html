@@ -72,6 +72,9 @@
               aria-label="Photo locations"
             ></div>
             <p class="map-touch-hint">Use two fingers to move or zoom</p>
+            <button type="button" class="atlas-expand" aria-haspopup="dialog">
+              Full screen
+            </button>
             <div class="map-controls" role="group" aria-label="Map controls">
               <button type="button" data-zoom="out" aria-label="Zoom out">
                 −
@@ -117,6 +120,14 @@
             · Powered by <a href="https://www.geoapify.com/">Geoapify</a></span
           >
         </div>
+        <dialog class="atlas-fullscreen" aria-label="Full-screen atlas">
+          <header class="atlas-fullscreen-bar">
+            <strong>Atlas &amp; field notes</strong>
+            <button type="button" class="atlas-collapse" autofocus>
+              Exit full screen
+            </button>
+          </header>
+        </dialog>
       </section>
 
       <section
