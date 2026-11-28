@@ -228,7 +228,8 @@ export function createMap(map, countries, handlers) {
   });
 
   function touchPoints(touches, bounds) {
-    const [first, second] = touches;
+    const first = touches[0];
+    const second = touches[1] ?? first;
     return {
       x: (first.clientX + second.clientX) / 2 - bounds.left - bounds.width / 2,
       y: (first.clientY + second.clientY) / 2 - bounds.top - bounds.height / 2,
@@ -245,17 +246,31 @@ export function createMap(map, countries, handlers) {
   map.addEventListener(
     'touchstart',
     (event) => {
-      if (event.touches.length !== 2) return;
+      const single =
+        event.touches.length === 1 && map.closest('.atlas-fullscreen[open]');
+      if (
+        event.touches.length !== 2 &&
+        (!single || event.target.closest('button'))
+      )
+        return;
       cancelAnimationFrame(frame);
       const bounds = map.getBoundingClientRect();
-      touchGesture = { bounds, points: touchPoints(event.touches, bounds) };
+      touchGesture = {
+        bounds,
+        points: touchPoints(event.touches, bounds),
+        count: event.touches.length,
+      };
     },
     { passive: true },
   );
   map.addEventListener(
     'touchmove',
     (event) => {
-      if (!touchGesture || event.touches.length !== 2 || !event.cancelable)
+      if (
+        !touchGesture ||
+        event.touches.length !== touchGesture.count ||
+        !event.cancelable
+      )
         return;
       event.preventDefault();
       const { bounds, points } = touchGesture;

@@ -32,7 +32,10 @@ function renderPlace(body, place, selectedFile) {
   const description = element('p');
   caption.hidden = true;
   media.append(caption);
-  let index = Math.max(0, photos.findIndex(({ file }) => file === selectedFile));
+  let index = Math.max(
+    0,
+    photos.findIndex(({ file }) => file === selectedFile),
+  );
   const count = element('span', 'photo-count');
   function updatePhoto() {
     const current = photos[index];
@@ -43,12 +46,17 @@ function renderPlace(body, place, selectedFile) {
       .filter(Boolean)
       .join(' · ');
     caption.hidden = !caption.textContent;
-    region.textContent = [place.region, current?.area ?? place.area].filter(Boolean).join(' · ');
+    region.textContent = [place.region, current?.area ?? place.area]
+      .filter(Boolean)
+      .join(' · ');
     description.textContent = current?.description ?? place.desc ?? '';
     description.hidden = !description.textContent;
     if (url) {
       photo.alt = current.alt || place.name;
-      photo.classList.toggle('imported-photo', Boolean(current.imported ?? current.sha256));
+      photo.classList.toggle(
+        'imported-photo',
+        Boolean(current.imported ?? current.sha256),
+      );
       fullSize.href = url;
       fullSize.setAttribute(
         'aria-label',
@@ -84,11 +92,7 @@ function renderPlace(body, place, selectedFile) {
   updatePhoto();
 
   const copy = element('div', 'preview-copy');
-  copy.append(
-    region,
-    element('h3', '', place.name),
-    description,
-  );
+  copy.append(region, element('h3', '', place.name), description);
   if (place.caption || place.date) {
     copy.append(
       element('p', '', [place.caption, place.date].filter(Boolean).join(' · ')),
@@ -107,6 +111,19 @@ function renderPlace(body, place, selectedFile) {
 
 export async function mountAtlas(atlas) {
   const query = (selector) => atlas.querySelector(selector);
+  const expanded = query('.atlas-fullscreen');
+  const expand = query('.atlas-expand');
+  const layout = query('.atlas-layout');
+  const footer = query('.atlas-caption');
+  expand.addEventListener('click', () => {
+    expanded.append(layout, footer);
+    expanded.showModal();
+  });
+  query('.atlas-collapse').addEventListener('click', () => expanded.close());
+  expanded.addEventListener('close', () => {
+    expanded.before(layout, footer);
+    expand.focus({ preventScroll: true });
+  });
   const body = query('#preview-body');
   const close = query('#close-preview');
   const index = query('#location-index');
@@ -140,7 +157,7 @@ export async function mountAtlas(atlas) {
   const map = createMap(mapNode, countries, {
     preview(place, activated) {
       showPlace(place);
-      if (activated && compact.matches)
+      if (activated && compact.matches && !expanded.open)
         body.scrollIntoView({ block: 'nearest' });
     },
     cluster: showCluster,
@@ -220,7 +237,8 @@ export async function mountAtlas(atlas) {
     body.parentElement.classList.add('has-preview');
     close.hidden = false;
     list.querySelector('button')?.focus({ preventScroll: true });
-    if (compact.matches) body.scrollIntoView({ block: 'nearest' });
+    if (compact.matches && !expanded.open)
+      body.scrollIntoView({ block: 'nearest' });
   }
 
   function selectCountry(country, showFeatured = false) {
@@ -253,7 +271,7 @@ export async function mountAtlas(atlas) {
   query('#view-world').addEventListener('click', () => selectCountry());
   close.addEventListener('click', () => clearPreview(true));
   atlas.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !close.hidden) {
+    if (event.key === 'Escape' && !expanded.open && !close.hidden) {
       clearPreview(
         body.contains(document.activeElement) ||
           document.activeElement === close,
@@ -265,7 +283,11 @@ export async function mountAtlas(atlas) {
     if (!location.hash.startsWith('#atlas?')) return;
     const target = new URLSearchParams(location.hash.slice(7));
     const photo = target.get('photo');
-    const place = photo && places.find((item) => photoEntries(item).some(({ file }) => file === photo));
+    const place =
+      photo &&
+      places.find((item) =>
+        photoEntries(item).some(({ file }) => file === photo),
+      );
     const country = place
       ? destinations.find((item) => item.places.includes(place))
       : countries.find(({ code }) => code === target.get('country'));
