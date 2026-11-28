@@ -1,0 +1,111 @@
+﻿export const schema = {
+  site: [
+    ['name', 'Public name'],
+    ['monogram', 'Monogram'],
+    ['identity', 'Identity line'],
+    ['publication', 'Publication name', 'rich'],
+    ['footer', 'Footer signature'],
+    ['title', 'Browser title'],
+    ['description', 'Metadata description', 'long'],
+    ['contactLabel', 'Contact link label'],
+    ['email', 'Contact email', 'email'],
+    ['resume', 'Résumé URL or file', 'assetLink'],
+    ['github', 'GitHub', 'url'],
+    ['linkedin', 'LinkedIn', 'url'],
+    ['instagram', 'Instagram', 'url'],
+    ['strava', 'Strava', 'url'],
+  ],
+  homepage: [
+    ['eyebrow', 'Hero eyebrow'],
+    ['title', 'Hero heading', 'rich'],
+    ['intro', 'Introduction', 'rich'],
+    ['atlasEyebrow', 'Atlas eyebrow'],
+    ['atlasTitle', 'Atlas heading', 'rich'],
+    ['atlasIntro', 'Atlas introduction', 'rich'],
+    ['fieldNotes', 'Field-notes label'],
+    ['projectsEyebrow', 'Projects eyebrow'],
+    ['projectsTitle', 'Projects heading', 'rich'],
+    ['projectsIntro', 'Projects introduction', 'rich'],
+    ['archiveTitle', 'Project archive heading'],
+    ['educationTitle', 'Education heading', 'rich'],
+    ['educationIntro', 'Education introduction', 'rich'],
+    ['experienceTitle', 'Experience heading', 'rich'],
+    ['experienceIntro', 'Experience introduction', 'rich'],
+    ['bucketEyebrow', 'Bucket List eyebrow'],
+    ['bucketTitle', 'Bucket List heading'],
+    ['bucketIntro', 'Bucket List introduction', 'rich'],
+  ],
+  education: [
+    ['institution', 'Institution'],
+    ['program', 'Degree or program'],
+    ['location', 'Location'],
+    ['date', 'Display dates'],
+    ['start', 'Start date'],
+    ['end', 'End date'],
+    ['activities', 'Activities and achievements', 'long'],
+    ['coursework', 'Coursework', 'long'],
+    ['description', 'Description', 'rich'],
+    ['website', 'Institution website', 'url'],
+    ['media', 'Image', 'media'],
+    ['links', 'Additional links', 'links'],
+    ['order', 'Display order', 'number'],
+  ],
+  experience: [
+    ['company', 'Employer'],
+    ['title', 'Position'],
+    ['location', 'Location'],
+    ['date', 'Display dates'],
+    ['start', 'Start date'],
+    ['end', 'End date'],
+    ['description', 'Description', 'rich'],
+    ['responsibilities', 'Responsibilities and roles', 'rich'],
+    ['website', 'Employer website', 'url'],
+    ['links', 'Additional links', 'links'],
+    ['order', 'Display order', 'number'],
+  ],
+  projects: [
+    ['title', 'Project name'],
+    ['subtitle', 'Subtitle'],
+    ['summary', 'Short summary', 'rich'],
+    ['description', 'Detailed description', 'rich'],
+    ['technologies', 'Technologies, one per line', 'list'],
+    ['date', 'Dates'],
+    ['media', 'Image or animation', 'media'],
+    ['primary', 'Primary URL or file', 'assetLink'],
+    ['links', 'Additional links, PDFs or videos', 'links'],
+    ['featured', 'Featured project', 'boolean'],
+    ['order', 'Display order', 'number'],
+  ],
+  about: [
+    ['eyebrow', 'About eyebrow'],
+    ['title', 'About heading', 'rich'],
+    ['biography', 'Biography', 'rich'],
+    ['interests', 'Interests', 'rich'],
+    ['hobbies', 'Hobbies', 'rich'],
+    ['skills', 'Languages, tools and practices', 'rich'],
+    ['portrait', 'Portrait', 'media'],
+  ],
+};
+export const collections = ['education', 'experience', 'projects'];
+export const mediaFields = {
+  education: 'media',
+  projects: 'media',
+  about: 'portrait',
+};
+export const mediaPattern = /^studio\/([a-f0-9-]{36}(?:-still)?\.webp)$/;
+export const emptyMedia = () => ({
+  file: '',
+  poster: '',
+  alt: '',
+  caption: '',
+});
+
+export function mediaReferences(content) {
+  return [
+    ...content.projects.map((entry) => entry.media),
+    ...content.education.map((entry) => entry.media),
+    content.about.portrait,
+  ]
+    .flatMap(({ file, poster }) => [file, poster])
+    .filter(Boolean);
+}

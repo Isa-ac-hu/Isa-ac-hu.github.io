@@ -1,0 +1,369 @@
+{
+  "site": {
+    "name": "Isaac Hu",
+    "monogram": "IH",
+    "identity": "Computer Science",
+    "publication": "Places & Things",
+    "footer": "Isaac Hu.",
+    "title": "Isaac Hu — A Personal Atlas",
+    "description": "Isaac Hu’s personal atlas of travel photographs, engineering projects, and professional work.",
+    "contactLabel": "Get in touch ↗",
+    "email": "isaac.hu002@gmail.com",
+    "resume": "resumes/Isaac Hu Resume.pdf",
+    "github": "https://github.com/Isa-ac-hu",
+    "linkedin": "https://www.linkedin.com/in/isaac-hu-195696249/",
+    "instagram": "https://www.instagram.com/isaac__hu/",
+    "strava": "https://www.strava.com/athletes/67985759"
+  },
+  "homepage": {
+    "eyebrow": "Vacation Photos and Personal Notes",
+    "title": "Everywhere\n*I've been!*",
+    "intro": "I’m Isaac Hu, a [Boston University](https://www.bu.edu/) computer science graduate. This website is a collection of my travel notes, personal projects, work experience, and my bucket list!",
+    "atlasEyebrow": "Travel & photography",
+    "atlasTitle": "The Atlas.",
+    "atlasIntro": "Choose a destination, then select a point to see its photograph and field notes.",
+    "fieldNotes": "Atlas / Field notes",
+    "projectsEyebrow": "Engineering projects",
+    "projectsTitle": "Joy through *creation*",
+    "projectsIntro": "Personal interests in embedded systems and reinforcement learning",
+    "archiveTitle": "Writing & other work",
+    "educationTitle": "Education.",
+    "educationIntro": "",
+    "experienceTitle": "Professional\nExperience.",
+    "experienceIntro": "",
+    "bucketEyebrow": "Personal goals",
+    "bucketTitle": "Bucket List",
+    "bucketIntro": "Here's a collection of things I'm hoping to do before I turn 30!"
+  },
+  "education": [
+    {
+      "id": "brown",
+      "institution": "Brown University",
+      "program": "Master’s in Electrical and Computer Engineering",
+      "location": "Providence, RI",
+      "date": "Sep 2026 – May 2028 (expected)",
+      "start": "",
+      "end": "",
+      "activities": "Anime Video Game Music Ensemble, Pit Orchestra for Brown Musical Forum",
+      "coursework": "ENGN 1931Y Control Systems Engineering, ENGN 1560 Embedded Microprocessor Design, ENGN 2010 Mathematical Methods in Engineering and Physics I",
+      "description": "",
+      "website": "https://www.brown.edu/",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "links": [],
+      "order": 1
+    },
+    {
+      "id": "boston-university",
+      "institution": "Boston University",
+      "program": "Combined B.A./M.S. in Computer Science",
+      "location": "Boston, MA",
+      "date": "Sep 2021 – May 2025",
+      "start": "",
+      "end": "",
+      "activities": "All-Campus Orchestra, Undergraduate History Association, UPE (CS Honor Society)",
+      "coursework": "Embedded Systems, Distributed Systems, Machine Learning, Artificial Intelligence, Data Mining, Natural Language Processing, Quantum Computing, Software Engineering, Object-Oriented Design, Algorithms, Statistics, Computer Architecture, Data Structures, Data Science in R, Blockchain, Foundations of Data Science",
+      "description": "",
+      "website": "https://www.bu.edu",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "links": [],
+      "order": 2
+    },
+    {
+      "id": "nus",
+      "institution": "National University of Singapore",
+      "program": "Study Abroad",
+      "location": "Singapore",
+      "date": "Fall 2023",
+      "start": "",
+      "end": "",
+      "activities": "",
+      "coursework": "Computer Graphics, Information Security, Programming Language Concepts",
+      "description": "",
+      "website": "https://www.nus.edu.sg/",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "links": [],
+      "order": 3
+    }
+  ],
+  "experience": [
+    {
+      "id": "church-dwight",
+      "company": "Church & Dwight",
+      "title": "IT Analyst Intern",
+      "location": "Ewing, New Jersey",
+      "date": "May 2024 – Dec 2024",
+      "start": "",
+      "end": "",
+      "description": "",
+      "responsibilities": "- Built end-to-end automation pipeline for purchase-order processing with Power Automate and Python, routing hundreds of special-format PDF contracts\n- Used K-means clustering in R to uncover consumer insights and desires from a laundry product survey, utilizing CRISP-DM methodology to help support data driven business decisions\n- Authored Selenium automation test suites for 20 ServiceNow forms, checking for unintended behaviors",
+      "website": "https://churchdwight.com",
+      "links": [],
+      "order": 2
+    },
+    {
+      "id": "carpenter-technology",
+      "company": "Carpenter Technology",
+      "title": "Digital Technology Intern",
+      "location": "Reading, Pennsylvania",
+      "date": "May 2023 – Aug 2023",
+      "start": "",
+      "end": "",
+      "description": "",
+      "responsibilities": "- Analyzed iron-production process data in Python; applied receiver operating characteristic analysis to find factors associated with coarse grain steel, using base model of random forest\n- Mined SAP plant-maintenance data with Pandas and Power BI, building algorithms to better inform spot-buys and reduce aging of inventory in warehouse",
+      "website": "https://www.carpentertechnology.com",
+      "links": [],
+      "order": 3
+    },
+    {
+      "id": "boston-course-staff",
+      "company": "Boston University",
+      "title": "Course Staff",
+      "location": "Boston, Massachusetts",
+      "date": "Jan 2023 – May 2025",
+      "start": "",
+      "end": "",
+      "description": "",
+      "responsibilities": "- Teaching Assistant — CS210 Computer Systems (Sept 2024 – May 2025)\n  - Instruct two-hour weekly labs for 250 students on digital logic design, C, x86-64 assembly, cache hierarchies\n  - Built containerised autograder (Python + pytest) that compiles binaries, runs differential checks, and posts results to Gradescope;\n- Course Assistant — CS237 Fundamentals of Statistics (Jan 2023 - May 2024)\n  - Collaborate with staff on course material and assessment design\n  - Co-teach discussions, hold office hours, grade, and proctor exams\n- Grader — CS330 Algorithm Analysis (Jan 2023 - May 2023)\n  - Grade proofs and algorithm-design assignments; give written feedback",
+      "website": "https://www.bu.edu",
+      "links": [],
+      "order": 4
+    },
+    {
+      "id": "gravic",
+      "company": "Gravic Inc",
+      "title": "Programming Intern",
+      "location": "Malvern, Pennsylvania",
+      "date": "May 2022 – Jul 2022",
+      "start": "",
+      "end": "",
+      "description": "",
+      "responsibilities": "- Worked in Power BI to create interactive visuals and models for sales database to be used by the sales team, utilizing DAX scripting to format and derive values from collected data\n- Wrote visual basic software and bash scripts for parsing and modifying Optical Mark Recognition forms to test company scanners",
+      "website": "https://www.gravic.com",
+      "links": [],
+      "order": 5
+    },
+    {
+      "id": "29a9c03e-a69a-4f82-baed-a92afd2ff3d3",
+      "company": "RTX",
+      "title": "Systems Engineer II",
+      "location": "Woburn, Massachusetts",
+      "date": "November 2025 – Present",
+      "start": "2025-11",
+      "end": "",
+      "description": "Systems Engineer II at RTX, working across spare-parts availability analysis, reliability engineering, and failure investigation. My work combines statistical modeling, software automation, technical documentation, and laboratory testing to support engineering decisions and improve system reliability.",
+      "responsibilities": "**Spares Analysis and Availability**\n- Developed and executed analytical models to forecast spare-parts requirements and support procurement planning.\n- Analyzed spare-parts availability to improve predictions of component demand and identify potential supply constraints.\n- Developed specialized automation algorithms to extract component imagery from technical documentation and assemble comprehensive visual diagrams of individual parts.\n\n**Reliability Engineering (RAM/FRACAS)**\n- Prepared recurring engineering reports documenting field-reported component failures and identifying reliability trends.\n- Collaborated with engineers on laboratory testing and failure investigations to identify potential root causes of hardware failures.\n- Developed statistical models to estimate expected component failure rates and support reliability assessments.\n- Analyzed failure data to inform engineering investigations, corrective actions, and long-term reliability planning.",
+      "website": "https://www.rtx.com/",
+      "links": [],
+      "order": 1
+    }
+  ],
+  "projects": [
+    {
+      "id": "ball-balancing",
+      "title": "Ball Balancing PID Embedded System",
+      "subtitle": "",
+      "summary": "Closed loop PID controller programmed in C on a Microchip dsPIC33 that can balance a ball on the center of a platform, filtering noisy signals using a 2nd order Butterworth filter.",
+      "description": "",
+      "technologies": [
+        "dsPIC33",
+        "C",
+        "PID",
+        "UART"
+      ],
+      "date": "",
+      "media": {
+        "file": "images/AmazingBallSystem.jpg",
+        "poster": "",
+        "alt": "Ball Balancing PID Embedded System",
+        "caption": ""
+      },
+      "primary": "https://github.com/Isa-ac-hu/PID-Controller",
+      "links": [],
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "tetris-agent",
+      "title": "Tetris Playing Autonomous Agent",
+      "subtitle": "",
+      "summary": "A script written in Java, using Q-learning with a heuristic emphasizing the minimization gaps between blocks and total height. It learned how to stay alive in Tetris indefinitely after training for 48 hours, in 2000 trials.",
+      "description": "",
+      "technologies": [
+        "Java"
+      ],
+      "date": "",
+      "media": {
+        "file": "gifs/Tetris.gif",
+        "poster": "gifs/Tetris/frame_000.png",
+        "alt": "Tetris Playing Autonomous Agent",
+        "caption": ""
+      },
+      "primary": "https://github.com/Isa-ac-hu/Tetris-Q-Learning-Agent",
+      "links": [],
+      "featured": true,
+      "order": 2
+    },
+    {
+      "id": "timo",
+      "title": "Flutter Scheduling App",
+      "subtitle": "",
+      "summary": "App that gradually learns a persons's habits, and algorithmically deduces the amount of time they need to get ready to better plan their day. Integrated with google maps and calendar.",
+      "description": "",
+      "technologies": [
+        "Flutter",
+        "Firebase",
+        "Google Calendar",
+        "Google Authentication"
+      ],
+      "date": "",
+      "media": {
+        "file": "images/Timo.png",
+        "poster": "",
+        "alt": "Flutter Scheduling App",
+        "caption": ""
+      },
+      "primary": "https://github.com/Isa-ac-hu/Timo",
+      "links": [],
+      "featured": true,
+      "order": 3
+    },
+    {
+      "id": "arduino-robot",
+      "title": "Arduino Robot",
+      "subtitle": "",
+      "summary": "Robot powered by a small arduino computer, with activatable motors, infrared sensors, and speakers. Made to greet people.",
+      "description": "",
+      "technologies": [
+        "Arduino",
+        "C",
+        "Circuit Design"
+      ],
+      "date": "",
+      "media": {
+        "file": "gifs/Arduino.gif",
+        "poster": "gifs/Arduino/frame_000.png",
+        "alt": "Arduino Robot",
+        "caption": ""
+      },
+      "primary": "https://github.com/Isa-ac-hu/Arduino-Robot",
+      "links": [],
+      "featured": true,
+      "order": 4
+    },
+    {
+      "id": "quantum-walks",
+      "title": "Paper on Quantum Random Walks",
+      "subtitle": "",
+      "summary": "Report analyzing the behavior and novel use cases of random walks using quantum computers",
+      "description": "",
+      "technologies": [
+        "Quantum Computing"
+      ],
+      "date": "",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "primary": "PDF/Paper on Quantum Random Walks.pdf",
+      "links": [],
+      "featured": false,
+      "order": 5
+    },
+    {
+      "id": "information-cascades",
+      "title": "Paper on Information Cascades",
+      "subtitle": "",
+      "summary": "In depth analysis on the way information propagates through wikipedia articles",
+      "description": "",
+      "technologies": [
+        "Python",
+        "Beautiful Soup",
+        "Data Mining"
+      ],
+      "date": "",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "primary": "PDF/Paper on Information Cascades.pdf",
+      "links": [],
+      "featured": false,
+      "order": 6
+    },
+    {
+      "id": "history-of-english",
+      "title": "Presentation on the History of English",
+      "subtitle": "",
+      "summary": "Presented to the Boston University history club",
+      "description": "",
+      "technologies": [
+        "History"
+      ],
+      "date": "",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "primary": "PDF/History of English.pdf",
+      "links": [],
+      "featured": false,
+      "order": 7
+    },
+    {
+      "id": "schubert",
+      "title": "Schubert's Piano Trio No. 1 in B-Flat",
+      "subtitle": "",
+      "summary": "I played the cello part!",
+      "description": "",
+      "technologies": [
+        "Cello"
+      ],
+      "date": "",
+      "media": {
+        "file": "",
+        "poster": "",
+        "alt": "",
+        "caption": ""
+      },
+      "primary": "https://youtu.be/uOSbVwMUbJo",
+      "links": [],
+      "featured": false,
+      "order": 8
+    }
+  ],
+  "about": {
+    "eyebrow": "Purpose",
+    "title": "Anyway,\n*About Me!*",
+    "biography": "I have a combined Bachelor of Arts and Master of Science in computer science from [Boston University](https://www.bu.edu/), and have begun an additional masters degree at [Brown University](https://www.brown.edu/). Internships and personal projects have let me explore different parts of computing, including programming microcontrollers, analyzing manufacturing data, and creating workflow automations to streamline processes for my peers.\n\nBesides work, I love to travel, read, and play the cello! I have pet academic interests in computational theory, quantum mechanics, historiography, and comparative linguistics.\n\nSince graduation, most of my friends have committed to doing either med school or a PhD. Since I'm not going to be a doctor one way or another by the end of my 20s, I'm instead hoping to fill these years with a plethora of meaningful experiences! My goal in making this website is to have a concise repository for me to document my goals, achievements, and projects, so that I might have something tangible to look back on when I remember these years.",
+    "interests": "",
+    "hobbies": "",
+    "skills": "Languages — Python, Java, C / C++, C#, R, JavaScript, SQL, Bash, Verilog, HTML / CSS\n\nFrameworks & Tools — React, Flutter, Firebase, AWS Lambda, Flask, NumPy / Pandas, Power BI, SAP, Power Automate, Git\n\nPractices — Agile (Scrum), SOLID OOP, Object Oriented Design Patterns, REST API Design, Linux Tool-chain",
+    "portrait": {
+      "file": "images/IsaacHu.jpg",
+      "poster": "",
+      "alt": "Isaac Hu in his Boston University graduation gown holding his diploma",
+      "caption": "[Boston University](https://www.bu.edu/) graduation · 2025"
+    }
+  }
+}

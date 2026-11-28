@@ -1,0 +1,174 @@
+﻿.bucket-section {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.bucket-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.45fr);
+  min-height: 18rem;
+  height: clamp(26rem, 43vw, 38rem);
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+.bucket-list,
+.bucket-detail {
+  overflow: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.bucket-list {
+  border-right: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.bucket-group > h3 {
+  padding: 0.8rem 1rem;
+  position: sticky;
+  top: 0;
+  background: var(--olive);
+  border-bottom: 1px solid var(--line);
+}
+.bucket-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
+.bucket-option:hover,
+.bucket-option[aria-pressed='true'] {
+  background: #eeeee4;
+}
+.bucket-option:focus-visible {
+  outline-offset: -4px;
+}
+.bucket-title {
+  font: 1.12rem/1.25 var(--serif);
+  overflow-wrap: anywhere;
+}
+.bucket-status {
+  color: #565751;
+  font-size: 0.77rem;
+  font-weight: 700;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  white-space: nowrap;
+}
+.bucket-status::before {
+  content: '';
+  background: currentColor;
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+}
+.bucket-status[data-status='0'] {
+  color: #365d4a;
+}
+.bucket-status[data-status='1'] {
+  color: #42637a;
+}
+.bucket-status[data-status='2'] {
+  color: #8b4d2d;
+}
+.bucket-copy,
+.bucket-empty {
+  padding: clamp(1rem, 3.2vw, 2.3rem);
+}
+.bucket-empty {
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+.bucket-detail > .bucket-empty {
+  border: 0;
+}
+.bucket-copy {
+  overflow-wrap: anywhere;
+}
+.bucket-copy h3 {
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  margin-block: 0.25rem;
+}
+.bucket-copy h4 {
+  margin-top: 1.1rem;
+  font-size: 1.2rem;
+}
+.bucket-copy ul {
+  padding-inline-start: 1.35rem;
+  margin: 0.4rem 0 0;
+}
+.bucket-copy .bucket-prose {
+  margin-block: 0.8rem;
+  white-space: pre-line;
+}
+.bucket-date,
+.bucket-gallery figcaption {
+  font-size: 0.85rem;
+  color: var(--soft-ink);
+}
+.bucket-gallery {
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  background: #eeeee5;
+}
+.bucket-gallery img {
+  width: 100%;
+  height: clamp(10rem, 30vw, 22rem);
+  object-fit: contain;
+}
+.bucket-gallery figcaption,
+.bucket-media-error {
+  padding: 0.55rem 0.8rem;
+}
+.bucket-controls {
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.bucket-controls button,
+.bucket-dialog > button {
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.bucket-dialog {
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0;
+  margin: auto auto 0;
+  max-height: min(86dvh, 45rem);
+  width: min(calc(100% - 1rem), 42rem);
+}
+.bucket-dialog::backdrop {
+  background: #222b2770;
+}
+.bucket-dialog > button {
+  position: sticky;
+  top: 0;
+  margin: 0.45rem 0.55rem 0;
+}
+@media (max-width: 850px) {
+  .bucket-layout {
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+  .bucket-layout > .bucket-detail {
+    display: none;
+  }
+  .bucket-list {
+    max-height: min(23rem, 54vh);
+    border-right: 0;
+  }
+}

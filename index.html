@@ -1,13 +1,229 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>My Website</title>
-  <link rel="stylesheet" href="src/style.css">
-</head>
-<body>
-<canvas id="hexCanvas"></canvas>
-<!-- entry point (ES‑module) -->
-<script type="module" src="src/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <title></title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="page masthead">
+        <a class="identity" href="#top"
+          ><span class="monogram" aria-hidden="true"></span
+          ><span
+            ><span id="identity-name"></span
+            ><small id="identity-field"></small></span
+        ></a>
+        <a class="publication" href="#atlas"></a>
+        <nav aria-label="Main navigation">
+          <a href="#atlas">Atlas</a><a href="#projects">Projects</a
+          ><a href="#education">Education</a><a href="#experience">Experience</a
+          ><a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 id="hero-title"></h1>
+        </div>
+        <div id="hero-intro" class="editorial-intro"></div>
+      </section>
+
+      <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+        <div class="atlas-layout">
+          <div class="country-panel">
+            <div class="country-intro">
+              <p class="eyebrow" id="atlas-eyebrow"></p>
+              <h2 id="atlas-title"></h2>
+              <p id="atlas-intro"></p>
+              <p class="eyebrow country-label" id="country-label">
+                Country &amp; region index
+              </p>
+            </div>
+            <div
+              class="country-list"
+              aria-labelledby="country-label"
+              role="group"
+            ></div>
+            <div class="country-footer">
+              <span id="atlas-count"></span
+              ><button type="button" id="view-world">View world ↗</button>
+            </div>
+          </div>
+
+          <div
+            class="map"
+            role="region"
+            aria-label="Interactive world map"
+            tabindex="0"
+          >
+            <svg class="map-drawing" aria-hidden="true">
+              <g class="graticule"></g>
+              <g class="land"></g>
+              <g class="map-labels"></g>
+            </svg>
+            <div
+              class="markers"
+              role="group"
+              aria-label="Photo locations"
+            ></div>
+            <div class="map-controls" role="group" aria-label="Map controls">
+              <button type="button" data-zoom="out" aria-label="Zoom out">
+                −
+              </button>
+              <button type="button" data-zoom="in" aria-label="Zoom in">
+                +
+              </button>
+              <button
+                type="button"
+                data-zoom="reset"
+                aria-label="Reset to world view"
+              >
+                ⌖
+              </button>
+            </div>
+          </div>
+
+          <aside class="preview" aria-label="Location preview">
+            <div class="preview-bar">
+              <span class="eyebrow" id="atlas-field-notes"></span
+              ><button
+                type="button"
+                id="close-preview"
+                aria-label="Close location preview"
+                hidden
+              >
+                ×
+              </button>
+            </div>
+            <div id="preview-body"></div>
+          </aside>
+        </div>
+        <div class="atlas-caption">
+          <label for="location-index">Find a location</label>
+          <select id="location-index">
+            <option value="">Choose a location</option>
+          </select>
+          <span class="atlas-source"
+            >Natural Earth boundaries · Geocoding data ©
+            <a href="https://www.openstreetmap.org/copyright"
+              >OpenStreetMap contributors</a
+            >
+            · Powered by <a href="https://www.geoapify.com/">Geoapify</a></span
+          >
+        </div>
+      </section>
+
+      <section
+        class="page content-section"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" id="projects-eyebrow"></p>
+            <h2 id="projects-title"></h2>
+          </div>
+          <div id="projects-intro" class="editorial-intro"></div>
+        </div>
+        <div class="project-grid"></div>
+        <div class="archive">
+          <h3 id="archive-title"></h3>
+          <div class="archive-grid"></div>
+        </div>
+      </section>
+
+      <section
+        class="record-section"
+        id="education"
+        aria-labelledby="education-title"
+      >
+        <div class="page record-layout">
+          <div>
+            <h2 id="education-title"></h2>
+            <div id="education-intro"></div>
+          </div>
+          <div class="record-list" id="education-records"></div>
+        </div>
+      </section>
+
+      <section
+        class="record-section experience"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="page record-layout">
+          <div>
+            <h2 id="experience-title"></h2>
+            <div id="experience-intro"></div>
+          </div>
+          <div class="record-list" id="work-records"></div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="page about-layout">
+          <figure class="portrait"></figure>
+          <div>
+            <p class="eyebrow" id="about-eyebrow"></p>
+            <h2 id="about-title"></h2>
+            <div id="about-copy"></div>
+            <details class="skills">
+              <summary>Languages, tools &amp; practices</summary>
+              <div id="skills"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section
+        class="bucket-section"
+        id="bucket-list"
+        aria-labelledby="bucket-title"
+      >
+        <div class="page content-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" id="bucket-eyebrow"></p>
+              <h2 id="bucket-title"></h2>
+            </div>
+            <div id="bucket-intro" class="editorial-intro"></div>
+          </div>
+          <p class="bucket-empty" hidden>
+            Goals will appear here as I publish them.
+          </p>
+          <div class="bucket-layout">
+            <div
+              class="bucket-list"
+              role="region"
+              aria-label="Goals by status"
+            ></div>
+            <div
+              class="bucket-detail"
+              role="region"
+              tabindex="0"
+              aria-label="Goal details"
+            ></div>
+          </div>
+          <dialog class="bucket-dialog" aria-label="Goal details">
+            <button type="button" autofocus>Back to goals</button>
+            <div class="bucket-detail"></div>
+          </dialog>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="page footer-layout">
+        <div>
+          <h2></h2>
+          <a id="email"></a>
+        </div>
+        <nav class="socials" aria-label="Social profiles and résumé"></nav>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
