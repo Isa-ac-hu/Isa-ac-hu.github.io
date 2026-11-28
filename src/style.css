@@ -286,7 +286,7 @@ em {
   position: relative;
   overflow: hidden;
   background: var(--water);
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
   cursor: grab;
 }
 .map:active {
@@ -384,6 +384,22 @@ em {
     0 0 0 1px #573b30,
     0 0 0 5px #9a614a55;
   background: #824c36;
+}
+.map-touch-hint {
+  display: none;
+}
+@media (pointer: coarse) {
+  .map-touch-hint {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    pointer-events: none;
+    padding: 3px 6px;
+    background: var(--cream);
+    color: var(--soft-ink);
+    font-size: .72rem;
+  }
 }
 .map-controls {
   position: absolute;

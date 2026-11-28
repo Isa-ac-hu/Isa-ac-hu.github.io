@@ -17,6 +17,7 @@ export function createMap(map, countries, handlers) {
   const shapes = new Map();
   const buttons = new Map();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointer = matchMedia('(pointer: coarse)');
   let camera = world;
   let frame = 0;
   let places = [];
@@ -25,6 +26,8 @@ export function createMap(map, countries, handlers) {
   let drag;
   let selectedShape;
   let hoverTimer;
+  let touchGesture;
+  let touchFrame = 0;
 
   for (let lon = -180; lon <= 180; lon += 30) {
     grid.append(svg('path', { d: `M${lon},-104V104` }));
@@ -80,7 +83,7 @@ export function createMap(map, countries, handlers) {
     labels.style.display = camera.width < 200 ? 'none' : '';
 
     const groups = [];
-    const separation = matchMedia('(pointer: coarse)').matches ? 38 : 25;
+    const separation = coarsePointer.matches ? 38 : 25;
     for (const place of places) {
       if (!place.point) continue;
       const [x, y] = [
@@ -147,7 +150,7 @@ export function createMap(map, countries, handlers) {
     }
   }
 
-  function move(target) {
+  function move(target, duration = 520) {
     cancelAnimationFrame(frame);
     const start = camera;
     if (motion.matches) {
@@ -157,7 +160,7 @@ export function createMap(map, countries, handlers) {
     }
     const started = performance.now();
     const tick = (now) => {
-      const t = 1 - (1 - Math.min(1, (now - started) / 520)) ** 3;
+      const t = 1 - (1 - Math.min(1, (now - started) / duration)) ** 3;
       camera = {
         x: start.x + (target.x - start.x) * t,
         y: start.y + (target.y - start.y) * t,
@@ -170,7 +173,7 @@ export function createMap(map, countries, handlers) {
     frame = requestAnimationFrame(tick);
   }
 
-  function zoom(factor) {
+  function zoomFactor(factor) {
     const adjusted = Math.max(
       0.12 / Math.max(camera.width, camera.height),
       Math.min(
@@ -179,11 +182,19 @@ export function createMap(map, countries, handlers) {
         factor,
       ),
     );
-    move({
-      ...camera,
-      width: camera.width * adjusted,
-      height: camera.height * adjusted,
-    });
+    return adjusted;
+  }
+
+  function zoom(factor, duration) {
+    const adjusted = zoomFactor(factor);
+    move(
+      {
+        ...camera,
+        width: camera.width * adjusted,
+        height: camera.height * adjusted,
+      },
+      duration,
+    );
   }
 
   function pan(dx, dy) {
@@ -199,6 +210,7 @@ export function createMap(map, countries, handlers) {
   map.addEventListener('pointerdown', (event) => {
     if (
       !event.isPrimary ||
+      event.pointerType === 'touch' ||
       event.button !== 0 ||
       event.target.closest('button')
     )
@@ -214,12 +226,89 @@ export function createMap(map, countries, handlers) {
   map.addEventListener('lostpointercapture', () => {
     drag = null;
   });
+
+  function touchPoints(touches, bounds) {
+    const [first, second] = touches;
+    return {
+      x: (first.clientX + second.clientX) / 2 - bounds.left - bounds.width / 2,
+      y: (first.clientY + second.clientY) / 2 - bounds.top - bounds.height / 2,
+      distance: Math.max(
+        1,
+        Math.hypot(
+          first.clientX - second.clientX,
+          first.clientY - second.clientY,
+        ),
+      ),
+    };
+  }
+
+  map.addEventListener(
+    'touchstart',
+    (event) => {
+      if (event.touches.length !== 2) return;
+      cancelAnimationFrame(frame);
+      const bounds = map.getBoundingClientRect();
+      touchGesture = { bounds, points: touchPoints(event.touches, bounds) };
+    },
+    { passive: true },
+  );
+  map.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!touchGesture || event.touches.length !== 2 || !event.cancelable)
+        return;
+      event.preventDefault();
+      const { bounds, points } = touchGesture;
+      const next = touchPoints(event.touches, bounds);
+      const factor = zoomFactor(points.distance / next.distance);
+      const pixelsPerUnit = Math.min(
+        bounds.width / camera.width,
+        bounds.height / camera.height,
+      );
+      camera = {
+        x: Math.max(
+          -180,
+          Math.min(
+            180,
+            camera.x + (points.x - next.x * factor) / pixelsPerUnit,
+          ),
+        ),
+        y: Math.max(
+          -102,
+          Math.min(
+            102,
+            camera.y + (points.y - next.y * factor) / pixelsPerUnit,
+          ),
+        ),
+        width: camera.width * factor,
+        height: camera.height * factor,
+      };
+      touchGesture.points = next;
+      if (!touchFrame)
+        touchFrame = requestAnimationFrame(() => {
+          touchFrame = 0;
+          render();
+        });
+    },
+    { passive: false },
+  );
+  for (const name of ['touchend', 'touchcancel']) {
+    map.addEventListener(
+      name,
+      () => {
+        touchGesture = null;
+      },
+      { passive: true },
+    );
+  }
+
   map.addEventListener(
     'wheel',
     (event) => {
       if (document.activeElement !== map || event.ctrlKey) return;
       event.preventDefault();
-      zoom(event.deltaY < 0 ? 0.8 : 1.25);
+      if (event.deltaY < 0) zoom(0.78, 440);
+      else zoom(1.25);
     },
     { passive: false },
   );
@@ -240,7 +329,11 @@ export function createMap(map, countries, handlers) {
   for (const control of map.querySelectorAll('[data-zoom]')) {
     control.addEventListener('click', () => {
       if (control.dataset.zoom === 'reset') handlers.reset();
-      else zoom(control.dataset.zoom === 'in' ? 0.68 : 1.47);
+      else
+        zoom(
+          control.dataset.zoom === 'in' ? 0.68 : 1.47,
+          coarsePointer.matches ? 260 : undefined,
+        );
     });
   }
   new ResizeObserver(render).observe(map);
